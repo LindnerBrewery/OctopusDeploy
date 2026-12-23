@@ -43,6 +43,7 @@ Update-Module -Name OctopusDeploy
 # Option 1: Connect with credentials
 $apiKey = "API-XXXXXXXXXXXXXX" | ConvertTo-SecureString -AsPlainText -Force
 Connect-Octopus -OctopusServerURL "https://octopus.example.com" -ApiKey $apiKey
+# -Space accepts a space name or a space ID, e.g. -Space "DevOps" or -Space "Spaces-2"
 
 # Option 2: Save configuration for automatic connection
 Set-ConnectionConfiguration -OctopusServerURL "https://octopus.example.com" -ApiKey $apiKey

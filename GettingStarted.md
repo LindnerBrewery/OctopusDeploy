@@ -96,6 +96,10 @@ $apiKey = "API-XXXXXXXXXXXXXX" | ConvertTo-SecureString -AsPlainText -Force
 
 # Connect to your Octopus instance
 Connect-Octopus -OctopusServerURL "https://octopus.example.com" -ApiKey $apiKey
+
+# Connect to a specific space by name or by ID (Spaces-<number>)
+Connect-Octopus -OctopusServerURL "https://octopus.example.com" -ApiKey $apiKey -Space "DevOps"
+Connect-Octopus -OctopusServerURL "https://octopus.example.com" -ApiKey $apiKey -Space "Spaces-2"
 ```
 
 ### Method 2: Save Configuration (Recommended)
