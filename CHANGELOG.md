@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Connect-Octopus**: `-Space` now accepts a space ID as well as a space name. A value in the format `Spaces-<number>` (case-insensitive, e.g. `Spaces-2`) is treated as an ID, any other value as a name. If no space with that ID exists, an error is thrown.
+
+### Fixed
+
+- **Connect-Octopus**, **Set-Space**: The "space not found" error showed the literal text `$name` instead of the space name, and said "name" when an ID was given. It now shows the name or ID that was not found.
+
 ## [2.4.1] - 2026-11-27
 
 ### Fixed

@@ -51,12 +51,12 @@ function SetSpace {
         $space = Get-Space | Where-Object name -EQ $name
         if ($null -eq $space) {
             $err = [System.Management.Automation.ErrorRecord]::new(
-                [Octopus.Client.Exceptions.OctopusResourceNotFoundException]::new('Space with name $name not found'),
+                [Octopus.Client.Exceptions.OctopusResourceNotFoundException]::new("Space with name $Name not found"),
                 'PSOctopusdeploy.InvalidSpace',
                 'InvalidArgument',
                 $space
             )
-            $errorDetails = [System.Management.Automation.ErrorDetails]::new('Space with name $name not found')
+            $errorDetails = [System.Management.Automation.ErrorDetails]::new("Space with name $Name not found")
             $errorDetails.RecommendedAction = 'Double check the saved space with Get- and Set-ConnectionConfiguration'
             $err.ErrorDetails = $errorDetails
             $PSCmdlet.ThrowTerminatingError($err)
@@ -66,12 +66,12 @@ function SetSpace {
         $space = Get-Space | Where-Object Id -EQ $Id
         if ($null -eq $space) {
             $err = [System.Management.Automation.ErrorRecord]::new(
-                [Octopus.Client.Exceptions.OctopusResourceNotFoundException]::new('Space with name $name not found'),
+                [Octopus.Client.Exceptions.OctopusResourceNotFoundException]::new("Space with ID $Id not found"),
                 'PSOctopusdeploy.InvalidSpace',
                 'InvalidArgument',
                 $space
             )
-            $errorDetails = [System.Management.Automation.ErrorDetails]::new('Space with name $name not found')
+            $errorDetails = [System.Management.Automation.ErrorDetails]::new("Space with ID $Id not found")
             $errorDetails.RecommendedAction = 'Double check the saved space with Get- and Set-ConnectionConfiguration'
             $err.ErrorDetails = $errorDetails
             $PSCmdlet.ThrowTerminatingError($err)

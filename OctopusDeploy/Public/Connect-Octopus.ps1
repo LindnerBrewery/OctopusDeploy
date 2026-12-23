@@ -10,6 +10,18 @@
 .EXAMPLE
     PS C:\> Connect-Octopus -OctopusServerURL https://octopus.instance.com -ApiKey ("API-XXXXXXXXXXXXXX" | ConvertTo-SecureString -AsPlainText -Force)
     Connect by passing server and apikey
+.EXAMPLE
+    PS C:\> Connect-Octopus -OctopusServerURL https://octopus.instance.com -ApiKey $apiKey -Space "Default"
+    Connect and set the space by its name
+.EXAMPLE
+    PS C:\> Connect-Octopus -OctopusServerURL https://octopus.instance.com -ApiKey $apiKey -Space Spaces-2
+    Connect and set the space by its ID
+.PARAMETER OctopusServerURL
+    URL of the Octopus server
+.PARAMETER ApiKey
+    API key used to authenticate. Can be a SecureString or a plain string
+.PARAMETER Space
+    Name or ID of the space to connect to. A value in the format Spaces-<number> (case-insensitive, e.g. Spaces-2) is treated as a space ID, any other value as a space name. If no space with that ID or name exists, an error is thrown.
 #>
     [CmdletBinding(DefaultParameterSetName = "default")]
     [OutputType([Void])]
@@ -27,7 +39,7 @@
         [object]
         $ApiKey,
 
-        #parameter space
+        # Name or ID (Spaces-<number>) of the space
         [Parameter(Mandatory = $false,
             ParameterSetName = "apiKey")]
         [String]
@@ -106,7 +118,12 @@
             }
             $script:repo = [Repository]::new($OctopusServerURL, $ApiKey)
             if ($space) {
-                SetSpace -Name $Space
+                # Spaces-<number> is treated as a space ID, anything else as a space name
+                if ($Space -match '^Spaces-\d+$') {
+                    SetSpace -Id $Space
+                } else {
+                    SetSpace -Name $Space
+                }
             }
             Write-Host "Connected to Octopus Server: $($repo.OctopusServerURL) as User: $($repo.User) in Space: $($repo.Space)" -ForegroundColor Yellow
         }
