@@ -11,6 +11,7 @@
         [TenantSingleTransformation()]
         [Octopus.Client.Model.TenantResource]
         $Tenant,
+        # Skips the confirmation question. -WhatIf still prevents any change
         [switch]$Force
 
     )
@@ -23,7 +24,11 @@
         }
     }
     process {
-        if ($Force.IsPresent -or $PSCmdlet.ShouldProcess("$($Tenant.name)", "Delete Tenant")) {
+        # -Force only skips the confirmation question. ShouldProcess is still called, so -WhatIf works together with -Force
+        if ($Force) {
+            $ConfirmPreference = 'None'
+        }
+        if ($PSCmdlet.ShouldProcess("$($Tenant.name)", "Delete Tenant")) {
             try {
                 $repo._repository.Tenants.Delete($Tenant)
                 Write-Host ("Removed Tenant {0}" -f $Tenant.name)

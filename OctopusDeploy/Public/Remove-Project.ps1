@@ -25,6 +25,7 @@
         [ProjectSingleTransformation()]
         [Octopus.Client.Model.ProjectResource]
         $Project,
+        # Skips the confirmation question. -WhatIf still prevents any change
         [switch]$Force
 
     )
@@ -37,7 +38,11 @@
         }
     }
     process {
-        if ($Force.IsPresent -or $PSCmdlet.ShouldProcess("$($Project.name)", "Delete project")) {
+        # -Force only skips the confirmation question. ShouldProcess is still called, so -WhatIf works together with -Force
+        if ($Force) {
+            $ConfirmPreference = 'None'
+        }
+        if ($PSCmdlet.ShouldProcess("$($Project.name)", "Delete project")) {
             try {
                 $repo._repository.Projects.Delete($Project)
                 Write-Host ("Removed project {0}" -f $Project.name)

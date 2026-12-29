@@ -96,7 +96,7 @@
     - Tenant support depends on the project's TenantedDeploymentMode setting (Tenanted, Untenanted, or TenantedOrUntenanted)
     - When using the Runbook parameter, the project must be a Configuration as Code project
     - When using the RunbookSnapshot parameter, the project must be a traditional (non-CaC) project
-    - The Force parameter bypasses the confirmation prompt (ConfirmImpact is set to 'High')
+    - The Force parameter bypasses the confirmation prompt (ConfirmImpact is set to 'High'). -WhatIf still prevents any run
 
 #>
     [CmdletBinding(DefaultParameterSetName = 'Runbook',
@@ -164,6 +164,11 @@
     }
 
     process {
+        # -Force only skips the confirmation question. ShouldProcess is still called, so -WhatIf works together with -Force
+        if ($Force) {
+            $ConfirmPreference = 'None'
+        }
+
         if ($PSCmdlet.ParameterSetName -eq 'snapshot') {
             $Runbook = Get-Runbook -ID $RunbookSnapshot.RunbookId -ErrorAction Stop
             $project = Get-Project -ID $runbookSnapshot.ProjectId -ErrorAction Stop
@@ -221,7 +226,7 @@
             $shouldMessage1 = "Run runbook snapshot '{0}' in environment '{1}'" -f $runbookSnapshot.Name, $environment.Name
             $shouldMessage2 = "Run {0}/{1}" -f $project.Name, $runbook.Name
             
-            if ($force -or $PSCmdlet.ShouldProcess($shouldMessage1, $shouldMessage2)) {
+            if ($PSCmdlet.ShouldProcess($shouldMessage1, $shouldMessage2)) {
                 
                 # Create a new runbook run object
                 $runbookRun = [Octopus.Client.Model.RunbookRunResource]::new()
@@ -319,7 +324,7 @@
             $shouldMessage1 = "Run runbook '{0}' from branch '{1}' in environment '{2}'" -f $runbook.Name, $selectedBranch.Name, $environment.Name
             $shouldMessage2 = "Run {0}/{1}" -f $project.Name, $runbook.Name
             
-            if ($force -or $PSCmdlet.ShouldProcess($shouldMessage1, $shouldMessage2)) {
+            if ($PSCmdlet.ShouldProcess($shouldMessage1, $shouldMessage2)) {
                 
                 if ($Tenant) {
                     # Run tenanted runbook for each tenant

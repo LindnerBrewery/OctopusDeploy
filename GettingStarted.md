@@ -353,6 +353,9 @@ Get-Machine -Environment Production
 # Get machines with a specific role
 Get-Machine -Role "WebServer"
 
+# Get machines that have all of the given roles
+Get-Machine -Role "WebServer", "ApiServer"
+
 # Get machines for a tenant
 Get-Machine -Tenant "MyTenant"
 
@@ -377,6 +380,25 @@ Remove-RoleFromMachine -Machine "web-server-01" -Role "WebServer"
 
 # Using pipeline
 Get-Machine -Name "web-server-01" | Add-RoleToMachine -Role "DatabaseServer"
+```
+
+### Removing Machines
+
+`Remove-Machine` deletes a machine from Octopus and asks for confirmation first.
+
+```powershell
+# Show what would be deleted, without changing anything
+Remove-Machine -Name "web-server-01" -WhatIf
+
+# Delete a machine by name or ID
+Remove-Machine -Name "web-server-01"
+Remove-Machine "Machines-123"
+
+# Delete without being asked
+Remove-Machine -Name "web-server-01" -Force
+
+# Delete all machines of a tenant
+Get-Machine -Tenant "OldCustomer" | Remove-Machine
 ```
 
 ### Checking Machine Status
