@@ -929,11 +929,35 @@ Get-Lifecycle -Name "Default Lifecycle"
 Get-ProjectTrigger -Project "My Application"
 
 # Add tenant to trigger
-Add-TenantToTrigger -Trigger "ProjectTriggers-123" -Tenant "MyTenant"
+Add-TenantToTrigger -ProjectTrigger "ProjectTriggers-123" -Tenant "MyTenant"
 
 # Remove tenant from trigger
-Remove-TenantFromTrigger -Trigger "ProjectTriggers-123" -Tenant "MyTenant"
+Remove-TriggerFromTenant -ProjectTrigger "ProjectTriggers-123" -Tenant "MyTenant"
+
+# Remove several tenants from one trigger (pipe in the tenants)
+"MyTenant", "OtherTenant" | Remove-TriggerFromTenant -ProjectTrigger "ProjectTriggers-123"
+
+# List all triggers a tenant is connected to
+Get-TenantTrigger -Tenant "MyTenant"
 ```
+
+#### Disconnect a tenant from all triggers before deleting it
+
+A tenant cannot be deleted while project triggers still reference it. `Get-TenantTrigger` finds those triggers, and `Remove-TriggerFromTenant` takes the tenant off each of them. The triggers themselves are never deleted and keep working for their other tenants.
+
+```powershell
+# Preview: which triggers would the tenant be taken off?
+Get-TenantTrigger "MyTenant" | Remove-TriggerFromTenant -WhatIf
+
+# Take the tenant off all its triggers, then delete the tenant
+Get-TenantTrigger "MyTenant" | Remove-TriggerFromTenant
+Remove-Tenant "MyTenant"
+
+# OtherTenantCount shows how many other tenants each trigger targets (0 = only this tenant)
+Get-TenantTrigger "MyTenant" | Select-Object Name, ProjectId, OtherTenantCount
+```
+
+If a trigger is left with no tenants and no tenant tags, a warning is shown and the trigger is kept, so you can decide whether to delete or disable it.
 
 ### Generic Repository Access
 

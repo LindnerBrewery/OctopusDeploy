@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Get-TenantTrigger**: New function. Returns all project triggers whose list of tenants contains the given tenant, i.e. the triggers that prevent the tenant from being deleted. Accepts a tenant name, ID or object, also from the pipeline, and `-Project` to limit the result to one project. Each trigger gets the extra properties `TenantId`, `TenantName`, `ProjectName` and `OtherTenantCount`.
+- **Remove-TriggerFromTenant**: New function. Takes a tenant off the given project triggers, usually piped from `Get-TenantTrigger`: `Get-TenantTrigger "Customer A" | Remove-TriggerFromTenant`. `-Tenant` is optional when the triggers come from `Get-TenantTrigger`. Tenants can be piped in instead, together with `-ProjectTrigger`: `"Customer A","Customer B" | Remove-TriggerFromTenant -ProjectTrigger "ProjectTriggers-123"`. Supports `-WhatIf` and `-Confirm`; the `-WhatIf` text names the trigger and its project. Triggers are never deleted. A warning is written when a trigger is left with no tenants and no tenant tags; the trigger is kept. Triggers whose action has no tenant list (e.g. "deploy to new deployment targets" or "create release" triggers) are skipped. Each trigger is reloaded from the server just before it is changed, so changes made since it was loaded are kept. If the server rejects a change, the local trigger object stays unchanged.
+
+### Changed
+
+- **Remove-TenantFromTrigger**: Is now an alias of `Remove-TriggerFromTenant`. Existing calls keep working, including piping tenants in. As a result it also supports `-WhatIf` and `-Confirm`, skips triggers whose action has no tenant list instead of failing, keeps changes made to the trigger since it was loaded, and leaves the local trigger object unchanged if the server rejects the change.
+
 ## [2.5.0] - 2026-12-23
 
 ### Added

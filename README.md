@@ -161,7 +161,8 @@ Invoke-RunbookRun -RunbookSnapshot $snapshot -Environment Production
 | `Get-TenantMachineCount` | Counts machines per tenant |
 | `Get-ProjectTenant` | Gets tenants for a project |
 | `Add-TenantToTrigger` | Adds a tenant to a project trigger |
-| `Remove-TenantFromTrigger` | Removes a tenant from a trigger |
+| `Get-TenantTrigger` | Lists the project triggers a tenant is connected to |
+| `Remove-TriggerFromTenant` | Takes a tenant off the given triggers (pipe in triggers from `Get-TenantTrigger`, or tenants with `-ProjectTrigger`); triggers are never deleted. Alias: `Remove-TenantFromTrigger` |
 
 ### Variables
 
