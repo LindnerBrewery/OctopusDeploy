@@ -144,6 +144,7 @@ Invoke-RunbookRun -RunbookSnapshot $snapshot -Environment Production
 | `Add-RoleToMachine` | Adds a role to a machine |
 | `Remove-RoleFromMachine` | Removes a role from a machine |
 | `Set-Machine` | Updates machine properties |
+| `Remove-Machine` | Deletes a machine; asks for confirmation unless `-Force` is used |
 | `Copy-MachinePolicy` | Copies a machine policy |
 
 ### Tenants

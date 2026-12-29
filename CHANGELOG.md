@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Remove-Machine**: New function. Deletes a machine (deployment target). Accepts a machine object, name or ID, through the pipeline or `-Machine` (alias `-Name`), e.g. `Get-Machine -Tenant "Customer A" | Remove-Machine`. Asks for confirmation before each deletion; `-Force` or `-Confirm:$false` skips the question. Supports `-WhatIf`. A name with wildcards that matches several machines is rejected.
+
+### Changed
+
+- **Get-Machine**: `-Role` with several roles now returns only the machines that have all of them. In PowerShell 7, machines with any of the roles were returned before.
+- **Module import**: `Octopus.Client.dll` is only loaded if it is not loaded yet.
+
+### Fixed
+
+- **Get-Machine**: `-Role` returned no machines in Windows PowerShell 5.1.
+- **Remove-Tenant**, **Remove-Project**, **Remove-Release**, **Invoke-Deployment**, **Invoke-RunbookRun**: `-WhatIf` was ignored when used together with `-Force`, so the deletion, deployment or run was carried out. `-Force` now only skips the confirmation question.
+
+### Removed
+
+- **Import-OctopusclientDll**: Removed the unused private function. The DLL is loaded by `startup.ps1`.
+
 ## [2.5.1] - 2026-12-29
 
 ### Added

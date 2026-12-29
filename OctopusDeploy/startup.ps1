@@ -10,5 +10,8 @@
 #     #Add-Type -Path "$($invocation.PSScriptRoot)\Lib\$($PSVersionTable.psedition)\Octopus.Client.dll" -ErrorAction Continue
 #     Add-Type -Path "$PSScriptRoot\Lib\$($PSVersionTable.psedition)\Octopus.Client.dll" -ErrorAction Continue
 # }
-Add-Type -Path "$PSScriptRoot\Lib\$($PSVersionTable.psedition)\Octopus.Client.dll" -ErrorAction Continue
+# no variables here: this script runs in the session that imports the module
+if (-not ([System.AppDomain]::CurrentDomain.GetAssemblies() | Where-Object { $_.GetName().Name -eq 'Octopus.Client' })) {
+    Add-Type -Path "$PSScriptRoot\Lib\$($PSVersionTable.psedition)\Octopus.Client.dll" -ErrorAction Continue
+}
 

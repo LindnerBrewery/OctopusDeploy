@@ -16,6 +16,9 @@
 .EXAMPLE
     PS C:\> Get-Machine -Tenant XXROM001 -Role UpdateAgent.service -Environment Production
     Returns a list of all machine of a tenant with a specific role and environment
+.EXAMPLE
+    PS C:\> Get-Machine -Role WebServer, DatabaseServer
+    Returns the machines that have both roles
 #>
     [CmdletBinding(DefaultParameterSetName = "default")]
     param (
@@ -35,6 +38,7 @@
         [EnvironmentTransformation()]
         [Octopus.Client.Model.EnvironmentResource[]]
         $Environment,
+        # One or more roles. Only machines that have all given roles are returned
         [Parameter(mandatory = $false)]
         [Alias("MachineRole")]
         [String[]]
@@ -92,7 +96,7 @@
             $result = $result | Where-Object {$Environment.id -in $_.EnvironmentIds}
         }
         if ($Role) {
-            $result = $result | Where-Object { (Compare-Object -ReferenceObject ([system.collections.Generic.List[String]]@($_.Roles)) -DifferenceObject $Role -ExcludeDifferent) }
+            $result = $result | Where-Object { $machineRoles = $_.Roles; -not ($Role | Where-Object { $machineRoles -notcontains $_ }) }
         }
         if ($tenant) {
             $result = $result | Where-Object TenantIDs -In $Tenant.Id

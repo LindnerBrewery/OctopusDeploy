@@ -56,7 +56,7 @@
         [Int16]
         $ExpiryInMin = 60,
 
-        # property help
+        # Skips the confirmation question. -WhatIf still prevents any change
         [Parameter(Mandatory = $false)]
         [switch]
         $Force
@@ -109,7 +109,11 @@
                 }
             }
         }
-        if ($force -or $PSCmdlet.ShouldProcess($shouldMessage1 , $shouldMessage2 ) ) {
+        # -Force only skips the confirmation question. ShouldProcess is still called, so -WhatIf works together with -Force
+        if ($Force) {
+            $ConfirmPreference = 'None'
+        }
+        if ($PSCmdlet.ShouldProcess($shouldMessage1 , $shouldMessage2 ) ) {
             # convert steps to skip to a
             $stepSkipList = [System.Collections.Generic.List[string]]::new()
             foreach ($step in $StepIdToExclude) {

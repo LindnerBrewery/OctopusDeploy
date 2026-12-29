@@ -48,6 +48,7 @@
         [Octopus.Client.Model.ReleaseResource]
         $Release,
 
+        # Skips the confirmation question. -WhatIf still prevents any change
         [switch]$Force
 
     )
@@ -75,7 +76,11 @@
         if ($PSCmdlet.ParameterSetName -eq 'Release') {
             $releaseToRemove = $Release
         }
-        if ($Force.IsPresent -or $PSCmdlet.ShouldProcess("$($releaseToRemove.version)", "Delete release")) {
+        # -Force only skips the confirmation question. ShouldProcess is still called, so -WhatIf works together with -Force
+        if ($Force) {
+            $ConfirmPreference = 'None'
+        }
+        if ($PSCmdlet.ShouldProcess("$($releaseToRemove.version)", "Delete release")) {
             try {
 
                 $repo._repository.Releases.Delete($releaseToRemove)
